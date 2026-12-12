@@ -1,0 +1,261 @@
+{
+ "exam": [
+  {
+   "horizon": 14,
+   "days": 158,
+   "kitchenDays": 13579,
+   "followed": 158,
+   "planner": {
+    "days": 158,
+    "served": 1934037,
+    "surplus": 121625,
+    "missing": 17163,
+    "short": 2691
+   },
+   "ladle": {
+    "days": 158,
+    "served": 1934037,
+    "surplus": 109317,
+    "missing": 15381,
+    "short": 2696
+   },
+   "interval": {
+    "surplus": [
+     -0.17342914183118568,
+     -0.008709531083814151
+    ],
+    "missing": [
+     -0.2352763713225647,
+     0.05567341459614308
+    ]
+   },
+   "first": 15281,
+   "last": 15695
+  },
+  {
+   "horizon": 3,
+   "days": 164,
+   "kitchenDays": 14113,
+   "followed": 164,
+   "planner": {
+    "days": 164,
+    "served": 2008909,
+    "surplus": 125043,
+    "missing": 17861,
+    "short": 2829
+   },
+   "ladle": {
+    "days": 164,
+    "served": 2008909,
+    "surplus": 102875,
+    "missing": 15462,
+    "short": 2954
+   },
+   "interval": {
+    "surplus": [
+     -0.22289889233935548,
+     -0.11544326376885894
+    ],
+    "missing": [
+     -0.25495983215866047,
+     -0.031555318344146197
+    ]
+   },
+   "first": 15260,
+   "last": 15695
+  }
+ ],
+ "settings": [
+  {
+   "name": "As published",
+   "results": [
+    {
+     "horizon": 14,
+     "surplus": -0.17830318292448277,
+     "missing": -0.057457711668405076
+    },
+    {
+     "horizon": 3,
+     "surplus": -0.2448147485596055,
+     "missing": -0.05398236107647314
+    }
+   ]
+  },
+  {
+   "name": "Check itself on 40 days, not 60",
+   "results": [
+    {
+     "horizon": 14,
+     "surplus": -0.17631153434581093,
+     "missing": -0.06276359348782368
+    },
+    {
+     "horizon": 3,
+     "surplus": -0.2401805091925353,
+     "missing": -0.06273380642528392
+    }
+   ]
+  },
+  {
+   "name": "Check itself on 90 days, not 60",
+   "results": [
+    {
+     "horizon": 14,
+     "surplus": -0.1802982071787116,
+     "missing": -0.05367103532719608
+    },
+    {
+     "horizon": 3,
+     "surplus": -0.24175000759434706,
+     "missing": -0.05940100210850885
+    }
+   ]
+  },
+  {
+   "name": "Learn from 2 years, not 3",
+   "results": [
+    {
+     "horizon": 14,
+     "surplus": -0.17405320739813057,
+     "missing": -0.06707178812752257
+    },
+    {
+     "horizon": 3,
+     "surplus": -0.23376075443931776,
+     "missing": -0.06799374248985424
+    }
+   ]
+  },
+  {
+   "name": "Half as many trees",
+   "results": [
+    {
+     "horizon": 14,
+     "surplus": -0.172027802063888,
+     "missing": -0.06546188381479301
+    },
+    {
+     "horizon": 3,
+     "surplus": -0.24429495769104848,
+     "missing": -0.05736050966966699
+    }
+   ]
+  },
+  {
+   "name": "Twice as many trees",
+   "results": [
+    {
+     "horizon": 14,
+     "surplus": -0.18334644220674667,
+     "missing": -0.049929708403247064
+    },
+    {
+     "horizon": 3,
+     "surplus": -0.24156099273305365,
+     "missing": -0.06495567596980067
+    }
+   ]
+  },
+  {
+   "name": "Simpler trees",
+   "results": [
+    {
+     "horizon": 14,
+     "surplus": -0.16966820484949552,
+     "missing": -0.06795610176409228
+    },
+    {
+     "horizon": 3,
+     "surplus": -0.2383004863757413,
+     "missing": -0.05969573990523047
+    }
+   ]
+  },
+  {
+   "name": "More complex trees",
+   "results": [
+    {
+     "horizon": 14,
+     "surplus": -0.18529758267873353,
+     "missing": -0.055371638474445595
+    },
+    {
+     "horizon": 3,
+     "surplus": -0.24551680375869556,
+     "missing": -0.06175890448228172
+    }
+   ]
+  },
+  {
+   "name": "Learn half as fast",
+   "results": [
+    {
+     "horizon": 14,
+     "surplus": -0.17332068580224613,
+     "missing": -0.06850029477121222
+    },
+    {
+     "horizon": 3,
+     "surplus": -0.24593196140046514,
+     "missing": -0.050694901036116735
+    }
+   ]
+  }
+ ],
+ "groups": [
+  {
+   "size": 1,
+   "horizon": 14,
+   "groups": 88,
+   "surplus": -0.0459597415591243,
+   "missing": 0.023302476173104214,
+   "less": 70,
+   "lessAndNoShorter": 20
+  },
+  {
+   "size": 1,
+   "horizon": 3,
+   "groups": 88,
+   "surplus": -0.07660444968281865,
+   "missing": -0.008931412208535994,
+   "less": 77,
+   "lessAndNoShorter": 30
+  },
+  {
+   "size": 5,
+   "horizon": 14,
+   "groups": 18,
+   "surplus": -0.11347670952649402,
+   "missing": -0.03768536574305015,
+   "less": 18,
+   "lessAndNoShorter": 15
+  },
+  {
+   "size": 5,
+   "horizon": 3,
+   "groups": 18,
+   "surplus": -0.1756083072031539,
+   "missing": -0.056453624141292735,
+   "less": 18,
+   "lessAndNoShorter": 17
+  },
+  {
+   "size": 20,
+   "horizon": 14,
+   "groups": 4,
+   "surplus": -0.15452829997603268,
+   "missing": -0.061380436261394,
+   "less": 4,
+   "lessAndNoShorter": 4
+  },
+  {
+   "size": 20,
+   "horizon": 3,
+   "groups": 4,
+   "surplus": -0.2211237608556973,
+   "missing": -0.05670301766159569,
+   "less": 4,
+   "lessAndNoShorter": 4
+  }
+ ]
+}

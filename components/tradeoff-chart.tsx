@@ -56,7 +56,7 @@ export function TradeoffChart({ planner, choices, choice, plannerLabel, ladleLab
                 style={{ left: `${x(p.x)}%`, top: `${y(p.y)}%` }}
               />
             ))}
-            <Dot x={x(order.x)} y={y(order.y)} tone="bg-planner" label={plannerLabel} />
+            <Dot x={x(order.x)} y={y(order.y)} tone="bg-planner" label={plannerLabel} centred={order.x > now.x && x(order.x) <= 88} />
             <Dot x={x(now.x)} y={y(now.y)} tone="bg-ladle" label={ladleLabel} below />
           </div>
           <span />
@@ -74,7 +74,17 @@ export function TradeoffChart({ planner, choices, choice, plannerLabel, ladleLab
   );
 }
 
-function Dot({ x, y, tone, label, below }: { x: number; y: number; tone: string; label: string; below?: boolean }) {
+interface DotProps {
+  x: number;
+  y: number;
+  tone: string;
+  label: string;
+  below?: boolean;
+  /** Where there is no room beside the dot, keep the label over it and clear of the other dot. */
+  centred?: boolean;
+}
+
+function Dot({ x, y, tone, label, below, centred }: DotProps) {
   // Ladle's curve falls to the right, so its label goes to the empty side, below and left.
   const onRight = below ? x < 18 : x <= 60;
   return (
@@ -84,7 +94,7 @@ function Dot({ x, y, tone, label, below }: { x: number; y: number; tone: string;
     >
       <span className={`absolute size-3.5 -translate-1/2 rounded-full ring-2 ring-card ${tone}`} />
       <span
-        className={`absolute whitespace-nowrap small font-medium text-ink ${below ? "top-2.5" : "bottom-2.5"} ${onRight ? "left-1.5" : "right-1.5"}`}
+        className={`absolute z-10 whitespace-nowrap small font-medium text-ink ${below ? "top-2.5" : "bottom-2.5"} ${onRight ? "left-1.5" : centred ? "-translate-x-1/2" : "right-1.5"}`}
       >
         {label}
       </span>

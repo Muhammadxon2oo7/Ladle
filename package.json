@@ -10,6 +10,7 @@
     "test": "vitest run",
     "backtest": "tsx scripts/backtest.ts && tsx scripts/site-data.ts",
     "experiments": "tsx scripts/experiments.ts",
+    "checks": "tsx scripts/checks.ts",
     "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {

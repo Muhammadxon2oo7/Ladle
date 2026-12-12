@@ -14,6 +14,11 @@ export const CHOICES = [0.7, 0.725, 0.75, 0.775, 0.8, 0.825, 0.85, 0.875, 0.9, 0
 export const MISSING_WEIGHT = 5;
 const WINDOW = 60;
 const MIN_DAYS = 20;
+/**
+ * Planners add a few meals to be safe, so most orders end with some left over. When more than
+ * half end short instead, the two columns probably count different things.
+ */
+const ODD_SHARE = 0.5;
 
 export interface Tally {
   days: number;
@@ -114,6 +119,9 @@ export interface Advice {
   /** How the recent known days would have gone. */
   planner: Tally;
   choices: Tally[];
+  /** Share of those orders where more was eaten than ordered, and whether that is too many to believe. */
+  shortShare: number;
+  oddCounts: boolean;
 }
 
 /**
@@ -121,10 +129,10 @@ export interface Advice {
  * more meals short than the planner did. When no level manages that, the planner keeps the
  * decision: less waste is never bought with missing lunches.
  */
-export function advise(records: DayRecord[], day: number, horizon: number): Advice {
+export function advise(records: DayRecord[], day: number, horizon: number, window = WINDOW): Advice {
   const known = records.filter((record) => record.known && !record.disrupted);
   const end = upperBound(known.map((record) => record.day), day - horizon);
-  const recent = known.slice(Math.max(0, end - WINDOW), end);
+  const recent = known.slice(Math.max(0, end - window), end);
   const planner = recent.reduce((sum, record) => addTally(sum, record.planner), emptyTally());
   const choices = CHOICES.map((_, c) =>
     recent.reduce((sum, record) => addTally(sum, record.choices[c]), emptyTally()),
@@ -133,5 +141,6 @@ export function advise(records: DayRecord[], day: number, horizon: number): Advi
   const choice = safe < 0 ? CHOICES.length - 1 : safe;
   const follow =
     recent.length < MIN_DAYS ? "wait" : safe >= 0 && costOf(choices[safe]) < costOf(planner) ? "ladle" : "planner";
-  return { follow, choice, planner, choices };
+  const shortShare = planner.short / Math.max(1, recent.reduce((sum, record) => sum + record.kitchens, 0));
+  return { follow, choice, planner, choices, shortShare, oddCounts: follow !== "wait" && shortShare > ODD_SHARE };
 }

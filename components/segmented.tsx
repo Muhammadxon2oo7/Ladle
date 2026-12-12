@@ -75,7 +75,7 @@ export function Segmented<T extends string>({ label, options, value, onChange, c
       onPointerMove={onPointerMove}
       onPointerUp={onPointerEnd}
       onPointerCancel={onPointerEnd}
-      className={`group relative grid w-fit select-none ${scrolls ? "whitespace-nowrap" : "touch-pan-y"} rounded-full bg-sunken p-0.5 ${className}`}
+      className={`group relative grid w-fit select-none ${scrolls ? "" : "touch-pan-y"} rounded-full bg-sunken p-0.5 ${className}`}
       style={{ gridTemplateColumns: `repeat(${options.length}, 1fr)` }}
     >
       <span
@@ -87,7 +87,7 @@ export function Segmented<T extends string>({ label, options, value, onChange, c
       {options.map((option) => (
         <label
           key={option.value}
-          className="relative z-10 grid min-h-10 cursor-pointer place-items-center rounded-full px-5 text-[0.9375rem] font-medium text-soft transition-colors duration-200 has-checked:text-ink has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ladle"
+          className="relative z-10 grid min-h-10 cursor-pointer place-items-center whitespace-nowrap rounded-full px-5 text-[0.9375rem] max-[22rem]:px-2.5 font-medium text-soft transition-colors duration-200 has-checked:text-ink has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ladle"
         >
           <input
             type="radio"

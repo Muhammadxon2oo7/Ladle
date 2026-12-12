@@ -7,7 +7,7 @@ import { lastReportedDay } from "@/engine/policy";
 import { isZip, readXlsx } from "@/engine/xlsx";
 import { Select } from "@/components/select";
 import { SheetPreview } from "@/components/sheet-preview";
-import { number } from "@/lib/format";
+import { count } from "@/lib/format";
 import { PlanView } from "./plan-view";
 import { clear, load, save, type Saved } from "./storage";
 import { usePlan } from "./use-plan";
@@ -59,7 +59,7 @@ export function PlanApp() {
     const known = rows.filter((row) => row.served !== null).length;
     if (known < 60) {
       setProblem(
-        `Ladle found ${number(known)} past rows with meals served and needs at least 60 to learn from.`,
+        `Ladle found ${count(known, "past row")} with meals served and needs at least 60 to learn from.`,
       );
       return;
     }
@@ -70,7 +70,7 @@ export function PlanApp() {
     }
     const notes = [
       badLines.length
-        ? `${number(badLines.length)} lines could not be read and were skipped, starting at line ${badLines[0]}.`
+        ? `${count(badLines.length, "line")} could not be read, starting at line ${badLines[0]}.`
         : "",
       unclearDates ? "Dates such as 03/04/2026 were read as day, then month." : "",
     ].filter(Boolean);

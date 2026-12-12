@@ -2,8 +2,17 @@ import { buildFeatures } from "./features";
 import { binColumns, fitGbdt, predictGbdt } from "./gbdt";
 import { LEVELS, type ForecastOptions, type MealRow } from "./types";
 
-const TRAINING_DAYS = 3 * 365;
 const MIN_TRAINING_ROWS = 60;
+
+export interface ModelSettings {
+  /** How far back a model learns from. */
+  trainingDays: number;
+  trees: number;
+  learningRate: number;
+  maxLeaves: number;
+}
+
+const MODEL: ModelSettings = { trainingDays: 3 * 365, trees: 150, learningRate: 0.08, maxLeaves: 15 };
 
 export interface Schedule {
   /** First day to forecast. */
@@ -25,7 +34,9 @@ export function walkForward(
   { from, refitDays }: Schedule,
   level: number,
   onProgress?: (done: number) => void,
+  settings?: Partial<ModelSettings>,
 ): Float64Array {
+  const { trainingDays, ...model } = { ...MODEL, ...settings };
   const { columns, usable } = buildFeatures(rows, options);
   const predictions = new Float64Array(rows.length).fill(NaN);
   let end = -Infinity;
@@ -39,21 +50,19 @@ export function walkForward(
       if (!usable[i]) return;
       if (row.day >= start && row.day < start + refitDays) block.push(i);
       else if (
-        row.served !== null && !row.disrupted && row.day <= cutoff && row.day > cutoff - TRAINING_DAYS
+        row.served !== null && !row.disrupted && row.day <= cutoff && row.day > cutoff - trainingDays
       ) training.push(i);
     });
     if (block.length > 0 && training.length >= MIN_TRAINING_ROWS) {
       const binned = binColumns(columns.map((column) => Float64Array.from(training, (i) => column[i])));
       const target = Float64Array.from(training, (i) => rows[i].served! / rows[i].planned);
-      const model = fitGbdt(binned, target, {
+      const fitted = fitGbdt(binned, target, {
+        ...model,
         level,
-        trees: 150,
-        learningRate: 0.08,
-        maxLeaves: 15,
         minLeaf: Math.min(100, Math.max(8, Math.round(training.length / 60))),
       });
       for (const i of block) {
-        predictions[i] = Math.max(1, rows[i].planned * predictGbdt(model, columns, i));
+        predictions[i] = Math.max(1, rows[i].planned * predictGbdt(fitted, columns, i));
       }
     }
     onProgress?.(Math.min(1, (start + refitDays - from) / (end - from + 1)));

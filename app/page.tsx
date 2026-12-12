@@ -6,6 +6,7 @@ import { SheetPreview } from "@/components/sheet-preview";
 import { SimplerRules } from "@/components/simpler-rules";
 import { TradeoffChart } from "@/components/tradeoff-chart";
 import { YearChart, type YearResult } from "@/components/year-chart";
+import checks from "@/data/site/checks.json";
 import evidence from "@/data/site/evidence.json";
 import example from "@/data/site/example.json";
 import experiments from "@/data/site/experiments.json";
@@ -22,8 +23,20 @@ const [ordering, cooking] = evidence.horizons;
 const { sharedReserve } = experiments;
 const simpler = experiments.simpler.find((s) => s.horizon === cooking.horizon)!;
 
-const changeIn = (entry: typeof cooking, key: "surplus" | "missing") =>
-  entry.headline.ladle[key] / entry.headline.planner[key] - 1;
+const exam = checks.exam.find((e) => e.horizon === cooking.horizon)!;
+const longExam = checks.exam.find((e) => e.horizon === ordering.horizon)!;
+const moved = checks.settings.map(({ results }) => results.find((r) => r.horizon === cooking.horizon)!.surplus);
+const groups = [
+  ...checks.groups.filter((g) => g.horizon === cooking.horizon).map(({ size, surplus }) => ({ size, change: surplus })),
+  { size: 88, change: cooking.headline.ladle.surplus / cooking.headline.planner.surplus - 1 },
+];
+const firstOdd = cooking.years.find(({ year }) => year === 2016)!;
+const lastEven = cooking.years.find(({ year }) => year === 2015)!;
+const shortShare = ({ planner, kitchenDays }: typeof firstOdd) => percent(planner.short / kitchenDays, 0);
+
+type Result = Pick<typeof exam, "planner" | "ladle">;
+const changeOf = ({ planner, ladle }: Result, key: "surplus" | "missing") => ladle[key] / planner[key] - 1;
+const changeIn = (entry: typeof cooking, key: "surplus" | "missing") => changeOf(entry.headline, key);
 
 export default function Home() {
   const { headline } = cooking;
@@ -63,6 +76,10 @@ export default function Home() {
 
       <section id="method" className="py-20 sm:py-28">
         <h2 className="heading">How Ladle decides</h2>
+        <p className="mt-6 max-w-2xl text-xl leading-snug tracking-[-0.016em] text-soft">
+          It doesn’t aim for the average. Nantes tested a model that did, and over 131 school days the city would have
+          run short on 89. Ladle looks for what is enough.
+        </p>
         <div className="mt-10 sm:mt-14">
           <HowItDecides kitchen={{ ...one, date: formatDay(one.day, "short") }} />
         </div>
@@ -147,6 +164,34 @@ export default function Home() {
           </div>
           <SimplerRules rules={simpler.rules} ladle={simpler.ladle} />
         </div>
+
+        <h3 className="heading mt-24 text-[clamp(1.6rem,3vw,2.25rem)]">Then we tried to break it.</h3>
+        <p className="mt-4 max-w-2xl text-soft">Change in meals left over, planning {cooking.horizon} days ahead.</p>
+        <dl className="mt-8 border-b border-line">
+          <Check
+            title="On days nobody had looked at"
+            result={change(changeOf(exam, "surplus"))}
+            detail={`${change(exam.interval.surplus[0])} to ${change(exam.interval.surplus[1])}`}
+          >
+            We chose every setting on days from 2013 on. When Ladle was finished, we ran it once on {exam.days} school
+            days from before that. It had less history to learn from, and still left less over, with{" "}
+            {percent(-changeOf(exam, "missing"), 0)} fewer meals short. Planning {ordering.horizon} days ahead, the
+            change was {change(changeOf(longExam, "surplus"))}.
+          </Check>
+          <Check
+            title="With other settings"
+            result={`${change(Math.max(...moved))} to ${change(Math.min(...moved))}`}
+            detail={`${moved.length - 1} changes, one at a time`}
+          >
+            We changed how far back it learns, how long it checks itself, and the size and speed of the model. The
+            result hardly moved, so it doesn’t hang on a lucky choice.
+          </Check>
+          <Check title="With fewer kitchens" result={change(groups[0].change)} detail="one school on its own">
+            One school alone has little to learn from. Groups of {groups[1].size} reach {change(groups[1].change)} and
+            groups of {groups[2].size} reach {change(groups[2].change)}, close to the whole city’s{" "}
+            {change(groups[3].change)}.
+          </Check>
+        </dl>
       </section>
 
       <section id="limits" className="py-20 sm:py-28">
@@ -183,19 +228,35 @@ export default function Home() {
             the city as a whole was shorter with Ladle than without. The slider moves every kitchen toward caution.
           </Limit>
           <Limit title="That it always leaves less">
-            After 2016, Ladle left more food, not less. The records show orders far below meals eaten, so it raised
-            them. The city’s own report describes a clear surplus in 2018–19, so the two were probably counted
-            differently. Those years are in the chart below, not in the headline.
+            After 2016, Ladle left more food, not less. Over one summer, the share of orders that ended short went
+            from {shortShare(lastEven)} to {shortShare(firstOdd)}, just as the city gave its kitchens new numbers. Its
+            own report still describes a clear surplus in 2018–19, so the counting probably changed, not the cooking.
+            Ladle now asks planners to check records like these before it changes an order. The chart below shows those
+            years without that check.
           </Limit>
           <Limit title="That this is a trial">
-            Nobody has cooked from these numbers, and we chose Ladle’s settings while looking at 2013 to 2016. A
-            leftover meal is also not always thrown away: Nantes gives some to charities. The next step is a real
-            kitchen with a scale.
+            Nobody has cooked from these numbers yet. A leftover meal is also not always thrown away: Nantes gives some
+            to charities. The next step is a real kitchen with a scale.
           </Limit>
         </dl>
         <div className="mt-14">
           <YearChart years={cooking.years as YearResult[]} />
         </div>
+      </section>
+
+      <section id="trial" className="py-20 sm:py-28">
+        <h2 className="heading max-w-3xl">One school term would show&nbsp;it.</h2>
+        <ol className="mt-10 grid gap-x-12 gap-y-10 sm:mt-14 md:grid-cols-3">
+          <Step when="First day" title="Open the records">
+            Two years of orders and meals eaten, from five kitchens or more. Ladle shows what it would have changed.
+          </Step>
+          <Step when="Four weeks" title="Change nothing">
+            Keep ordering as usual and type in what was eaten. Each day shows both results side by side, at no risk.
+          </Step>
+          <Step when="Rest of the term" title="Cook, count and weigh">
+            Use Ladle’s orders, and weigh what is left. If more meals run short over 20 days than before, go back.
+          </Step>
+        </ol>
       </section>
 
       <section className="grid items-center gap-x-16 gap-y-10 py-20 sm:py-28 lg:grid-cols-2">
@@ -210,6 +271,36 @@ export default function Home() {
         <SheetPreview />
       </section>
     </div>
+  );
+}
+
+function Check({ title, result, detail, children }: {
+  title: string;
+  result: string;
+  detail: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="grid gap-x-16 gap-y-3 border-t border-line py-7 md:grid-cols-[1fr_1.6fr]">
+      <dt className="font-semibold">{title}</dt>
+      <dd className="grid gap-x-10 gap-y-3 sm:grid-cols-[1fr_11rem]">
+        <p className="text-soft">{children}</p>
+        <p className="tabular-nums sm:text-right">
+          <span className="block text-2xl font-semibold leading-tight tracking-[-0.02em]">{result}</span>
+          <span className="tiny text-soft">{detail}</span>
+        </p>
+      </dd>
+    </div>
+  );
+}
+
+function Step({ when, title, children }: { when: string; title: string; children: React.ReactNode }) {
+  return (
+    <li className="border-t border-line pt-5">
+      <p className="small text-soft">{when}</p>
+      <h3 className="title mt-1">{title}</h3>
+      <p className="mt-3 text-soft">{children}</p>
+    </li>
   );
 }
 

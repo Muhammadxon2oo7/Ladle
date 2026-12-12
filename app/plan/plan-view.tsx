@@ -12,7 +12,7 @@ import { formatDay, parseDay, toIso } from "@/engine/dates";
 import { mealsAt } from "@/engine/forecast";
 import { advise, CHOICES, costOf, MISSING_WEIGHT, replayDays, type Advice, type Tally } from "@/engine/policy";
 import type { MealRow } from "@/engine/types";
-import { number, percent } from "@/lib/format";
+import { count, number, percent } from "@/lib/format";
 import type { Saved } from "./storage";
 import type { PlanResult, PlanState } from "./use-plan";
 
@@ -114,6 +114,9 @@ function Result({ result, saved, onUpdate }: { result: PlanResult; saved: Saved;
       entry.kitchens.push({ row, index });
       days.set(row.day, entry);
     });
+    // School 2 comes before School 10.
+    const names = new Intl.Collator("en", { numeric: true });
+    for (const { kitchens } of days.values()) kitchens.sort((a, b) => names.compare(a.row.kitchen, b.row.kitchen));
     return [...days.values()].sort((a, b) => a.day - b.day);
   }, [rows, lastKnown]);
 
@@ -129,7 +132,7 @@ function Result({ result, saved, onUpdate }: { result: PlanResult; saved: Saved;
 
   const advice = advise(records, current.day, horizon);
   const choice = chosenLevel ?? advice.choice;
-  const advised = current.disrupted || advice.follow !== "ladle" ? "planner" : "ladle";
+  const advised = current.disrupted || advice.oddCounts || advice.follow !== "ladle" ? "planner" : "ladle";
   const canUseLadle = advice.follow !== "wait";
   const follow = canUseLadle ? (override ?? advised) : "planner";
   const useLadle = follow === "ladle";
@@ -206,13 +209,13 @@ function Result({ result, saved, onUpdate }: { result: PlanResult; saved: Saved;
         <div className="flex flex-col">
           <h2 className="text-soft">{formatDay(current.day)}</h2>
           <div aria-live="polite">
-            <p className="-ml-0.5 mt-1 text-7xl font-semibold tracking-[-0.045em] sm:text-8xl"><RollingNumber value={cooked} /></p>
-            <p className="title mt-2">meals to cook for {number(kitchens.length)} kitchens</p>
+            <p className={`-ml-0.5 mt-1 font-semibold tracking-[-0.045em] ${cooked < 1e6 ? "text-7xl sm:text-8xl" : "text-5xl sm:text-7xl"}`}><RollingNumber value={cooked} /></p>
+            <p className="title mt-2">meals to cook for {count(kitchens.length, "kitchen")}</p>
             <p className="mt-1 text-soft">{compare(planned, cooked)}</p>
           </div>
           <div className="mt-8 max-w-md">
-            <AdviceText advice={advice} choice={choice} disrupted={current.disrupted} />
-            {canUseLadle && !current.disrupted && newsAge > horizon ? (
+            <AdviceText advice={advice} choice={choice} disrupted={current.disrupted} checkCounts={advice.oddCounts && !useLadle} />
+            {canUseLadle && !current.disrupted && !advice.oddCounts && newsAge > horizon ? (
               <p className="small mt-3 text-soft">
                 Your newest counts will be {newsAge} days old by then. That record was earned with counts{" "}
                 {horizon === 1 ? "1 day" : `${horizon} days`} old, so expect a little less.
@@ -253,7 +256,7 @@ function Result({ result, saved, onUpdate }: { result: PlanResult; saved: Saved;
           <KitchensDemo
             key={current.day}
             kitchens={reported}
-            caption={`${number(reported.length)} kitchens, ${formatDay(current.day)}`}
+            caption={`${count(reported.length, "kitchen")}, ${formatDay(current.day)}`}
             labels={{ planner: "Your order", ladle: "With Ladle" }}
           />
           {canUseLadle ? (
@@ -300,7 +303,7 @@ function Result({ result, saved, onUpdate }: { result: PlanResult; saved: Saved;
             <thead className="small sticky top-0 z-10 bg-card text-soft">
               <tr>
                 <th scope="col" className="py-3 text-left font-medium">Kitchen</th>
-                <th scope="col" className="px-1.5 font-medium sm:px-3">Ordered</th>
+                <th scope="col" className="px-1.5 font-medium max-[22rem]:hidden sm:px-3">Ordered</th>
                 <th scope="col" className="px-1.5 font-medium sm:px-3">Send</th>
                 <th scope="col" className="hidden px-3 font-medium sm:table-cell">Change</th>
                 <th scope="col" className="pl-1.5 font-medium sm:pl-3">Eaten</th>
@@ -319,7 +322,7 @@ function Result({ result, saved, onUpdate }: { result: PlanResult; saved: Saved;
                         </span>
                       ) : null}
                     </th>
-                    <td className="px-1.5 text-soft sm:px-3">{number(row.planned)}</td>
+                    <td className="px-1.5 text-soft max-[22rem]:hidden sm:px-3">{number(row.planned)}</td>
                     <td className="px-1.5 font-semibold sm:px-3">{number(sendTo(row))}</td>
                     <td className="hidden px-3 text-soft sm:table-cell">{signed(sendTo(row) - row.planned)}</td>
                     <td className="py-1 pl-1.5 sm:pl-3">
@@ -395,7 +398,12 @@ function Caution({ advice, choice, disabled, onChange }: {
 }
 
 /** Says what the setting on screen would have done, not what the suggested one would. */
-function AdviceText({ advice, choice, disrupted }: { advice: Advice; choice: number; disrupted: boolean }) {
+function AdviceText({ advice, choice, disrupted, checkCounts }: {
+  advice: Advice;
+  choice: number;
+  disrupted: boolean;
+  checkCounts: boolean;
+}) {
   const { planner, choices, follow } = advice;
   if (disrupted) {
     return (
@@ -407,8 +415,17 @@ function AdviceText({ advice, choice, disrupted }: { advice: Advice; choice: num
   if (follow === "wait") {
     return (
       <Message title="Keep your order for now.">
-        Ladle has {number(planner.days)} days it can check itself against and needs 20. Add more past days and it will
+        Ladle has {count(planner.days, "day")} it can check itself against and needs 20. Add more past days and it will
         try again.
+      </Message>
+    );
+  }
+  if (checkCounts) {
+    return (
+      <Message title="Check your counts first.">
+        In {percent(advice.shortShare, 0)} of your latest orders, more meals were eaten than ordered. The two columns
+        may count different things, such as pupils in one and staff in the other. If both are right, choose Use Ladle
+        and it will cook more.
       </Message>
     );
   }
@@ -461,10 +478,10 @@ function Message({ title, children }: { title: string; children: React.ReactNode
 function LeftOut({ result }: { result: PlanResult }) {
   const blanks = result.rows.filter((row) => row.served === null && row.day <= result.lastKnown).length;
   const parts = [
-    result.closed ? `${number(result.closed)} closed days` : "",
-    result.duplicates ? `${number(result.duplicates)} duplicates` : "",
-    result.typos ? `${number(result.typos)} likely typing errors` : "",
-    blanks ? `${number(blanks)} past days without a count` : "",
+    result.closed ? `${count(result.closed, "closed day")}` : "",
+    result.duplicates ? `${count(result.duplicates, "duplicate")}` : "",
+    result.typos ? `${count(result.typos, "likely typing error")}` : "",
+    blanks ? `${count(blanks, "missing past count")}` : "",
   ].filter(Boolean);
   return parts.length ? <p className="small mt-5 text-soft">Left out of the calculation: {parts.join(", ")}.</p> : null;
 }

@@ -215,6 +215,14 @@ describe("advice", () => {
   it("steps aside when the planner has been doing better", () => {
     expect(run([5, 0], [10, 2]).follow).toBe("planner");
   });
+  it("asks for the counts to be checked when most orders end short", () => {
+    const days = (short: number) => Array.from({ length: 60 }, (_, i) => {
+      const day = record(i, [30, 20], [10, 5]);
+      return { ...day, kitchens: 10, planner: { ...day.planner, short } };
+    });
+    expect(advise(days(2), START + 100, 14).oddCounts).toBe(false);
+    expect(advise(days(6), START + 100, 14)).toMatchObject({ oddCounts: true, shortShare: 0.6 });
+  });
   it("waits until it has proof", () => {
     expect(run([30, 2], [10, 1], 10).follow).toBe("wait");
   });
