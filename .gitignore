@@ -1,0 +1,13 @@
+node_modules/
+.next/
+out/
+coverage/
+.vercel/
+.env*
+.DS_Store
+*.log
+*.tsbuildinfo
+next-env.d.ts
+
+# Rebuilt by `npm run backtest`
+data/results/detail.json

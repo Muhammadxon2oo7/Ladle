@@ -1,0 +1,353 @@
+date,kitchen,planned,served
+2015-02-02,Agenets,295,288
+2015-02-03,Agenets,295,46
+2015-02-05,Agenets,300,260
+2015-02-06,Agenets,295,261
+2015-02-02,Aime Cesaire,137,125
+2015-02-03,Aime Cesaire,144,90
+2015-02-05,Aime Cesaire,140,133
+2015-02-06,Aime Cesaire,140,129
+2015-02-02,Alain Fournier (nursery),64,46
+2015-02-03,Alain Fournier (nursery),75,4
+2015-02-05,Alain Fournier (nursery),63,50
+2015-02-06,Alain Fournier (nursery),75,77
+2015-02-02,Alain Fournier (primary),87,74
+2015-02-03,Alain Fournier (primary),107,76
+2015-02-05,Alain Fournier (primary),92,78
+2015-02-06,Alain Fournier (primary),107,93
+2015-02-02,Alphonse Braud,122,124
+2015-02-03,Alphonse Braud,123,123
+2015-02-05,Alphonse Braud,126,130
+2015-02-06,Alphonse Braud,124,130
+2015-02-02,Ampere,219,218
+2015-02-03,Ampere,234,204
+2015-02-05,Ampere,211,200
+2015-02-06,Ampere,229,209
+2015-02-02,Anatole De Monzie,97,80
+2015-02-03,Anatole De Monzie,97,82
+2015-02-05,Anatole De Monzie,95,85
+2015-02-06,Anatole De Monzie,94,77
+2015-02-02,Andre Lermite/Lamoriciere,298,280
+2015-02-03,Andre Lermite/Lamoriciere,312,241
+2015-02-05,Andre Lermite/Lamoriciere,298,292
+2015-02-06,Andre Lermite/Lamoriciere,307,284
+2015-02-02,Ange Guepin,113,97
+2015-02-03,Ange Guepin,113,99
+2015-02-05,Ange Guepin,113,107
+2015-02-06,Ange Guepin,113,104
+2015-02-02,Barberie,65,55
+2015-02-03,Barberie,64,61
+2015-02-05,Barberie,65,59
+2015-02-06,Barberie,66,60
+2015-02-02,Batignolles,201,148
+2015-02-03,Batignolles,216,125
+2015-02-05,Batignolles,216,167
+2015-02-06,Batignolles,224,185
+2015-02-02,Beaujoire,104,107
+2015-02-03,Beaujoire,138,74
+2015-02-05,Beaujoire,110,112
+2015-02-06,Beaujoire,139,132
+2015-02-02,Boccage (nursery),89,80
+2015-02-03,Boccage (nursery),87,83
+2015-02-05,Boccage (nursery),89,81
+2015-02-06,Boccage (nursery),87,69
+2015-02-02,Boccage (primary),140,119
+2015-02-03,Boccage (primary),140,125
+2015-02-05,Boccage (primary),140,130
+2015-02-06,Boccage (primary),140,122
+2015-02-02,Bottiere,184,158
+2015-02-03,Bottiere,239,193
+2015-02-05,Bottiere,184,151
+2015-02-06,Bottiere,241,199
+2015-02-02,Camille Claudel,49,45
+2015-02-03,Camille Claudel,67,52
+2015-02-05,Camille Claudel,49,45
+2015-02-06,Camille Claudel,67,61
+2015-02-02,Champenois,124,107
+2015-02-03,Champenois,122,119
+2015-02-05,Champenois,124,119
+2015-02-06,Champenois,127,106
+2015-02-02,Charles Lebourg,173,164
+2015-02-03,Charles Lebourg,192,188
+2015-02-05,Charles Lebourg,194,191
+2015-02-06,Charles Lebourg,195,179
+2015-02-02,Chataigniers (nursery),81,64
+2015-02-03,Chataigniers (nursery),88,75
+2015-02-05,Chataigniers (nursery),81,68
+2015-02-06,Chataigniers (nursery),88,78
+2015-02-02,Chataigniers (primary),217,189
+2015-02-03,Chataigniers (primary),234,209
+2015-02-05,Chataigniers (primary),227,195
+2015-02-06,Chataigniers (primary),239,204
+2015-02-02,Chauviniere (nursery),63,47
+2015-02-03,Chauviniere (nursery),73,56
+2015-02-05,Chauviniere (nursery),67,63
+2015-02-06,Chauviniere (nursery),69,66
+2015-02-02,Chauviniere (primary),126,104
+2015-02-03,Chauviniere (primary),136,49
+2015-02-05,Chauviniere (primary),126,115
+2015-02-06,Chauviniere (primary),136,126
+2015-02-02,Chene D'Aron (nursery),81,67
+2015-02-03,Chene D'Aron (nursery),81,69
+2015-02-05,Chene D'Aron (nursery),83,59
+2015-02-06,Chene D'Aron (nursery),82,61
+2015-02-02,Chene D'Aron (primary),152,127
+2015-02-03,Chene D'Aron (primary),152,89
+2015-02-05,Chene D'Aron (primary),153,138
+2015-02-06,Chene D'Aron (primary),152,133
+2015-02-02,Contrie,228,202
+2015-02-03,Contrie,245,208
+2015-02-05,Contrie,236,210
+2015-02-06,Contrie,247,232
+2015-02-02,Cote D'Or,59,62
+2015-02-03,Cote D'Or,60,58
+2015-02-05,Cote D'Or,57,62
+2015-02-06,Cote D'Or,62,61
+2015-02-02,Coudray (nursery),96,91
+2015-02-03,Coudray (nursery),96,90
+2015-02-05,Coudray (nursery),95,90
+2015-02-06,Coudray (nursery),96,89
+2015-02-02,Coudray (primary),131,118
+2015-02-03,Coudray (primary),126,115
+2015-02-05,Coudray (primary),132,124
+2015-02-06,Coudray (primary),126,120
+2015-02-02,Dervallieres Chezine,226,175
+2015-02-03,Dervallieres Chezine,247,163
+2015-02-05,Dervallieres Chezine,214,171
+2015-02-06,Dervallieres Chezine,247,220
+2015-02-02,Emile Pehant,252,228
+2015-02-03,Emile Pehant,262,137
+2015-02-05,Emile Pehant,259,240
+2015-02-06,Emile Pehant,261,217
+2015-02-02,Fellonneau,222,197
+2015-02-03,Fellonneau,226,173
+2015-02-05,Fellonneau,226,202
+2015-02-06,Fellonneau,226,197
+2015-02-02,Fonteny,117,99
+2015-02-03,Fonteny,124,97
+2015-02-05,Fonteny,124,100
+2015-02-06,Fonteny,119,94
+2015-02-02,Francois Dallet/Docteur Teillais,284,291
+2015-02-03,Francois Dallet/Docteur Teillais,297,280
+2015-02-05,Francois Dallet/Docteur Teillais,279,291
+2015-02-06,Francois Dallet/Docteur Teillais,282,263
+2015-02-02,Francoise Dolto,130,113
+2015-02-03,Francoise Dolto,155,136
+2015-02-05,Francoise Dolto,145,115
+2015-02-06,Francoise Dolto,156,142
+2015-02-02,Fraternite,216,191
+2015-02-03,Fraternite,218,196
+2015-02-05,Fraternite,216,202
+2015-02-06,Fraternite,224,190
+2015-02-02,Fredureau,81,81
+2015-02-03,Fredureau,84,83
+2015-02-05,Fredureau,84,82
+2015-02-06,Fredureau,84,80
+2015-02-02,Garennes,131,110
+2015-02-03,Garennes,131,64
+2015-02-05,Garennes,131,123
+2015-02-06,Garennes,131,106
+2015-02-02,Gaston Serpette (nursery),88,77
+2015-02-03,Gaston Serpette (nursery),91,63
+2015-02-05,Gaston Serpette (nursery),87,84
+2015-02-06,Gaston Serpette (nursery),91,77
+2015-02-02,Gaston Serpette (primary),199,183
+2015-02-03,Gaston Serpette (primary),204,177
+2015-02-05,Gaston Serpette (primary),204,171
+2015-02-06,Gaston Serpette (primary),204,172
+2015-02-02,Gay Lussac,177,159
+2015-02-03,Gay Lussac,179,159
+2015-02-05,Gay Lussac,180,157
+2015-02-06,Gay Lussac,164,177
+2015-02-02,Georges Brassens,57,45
+2015-02-03,Georges Brassens,67,57
+2015-02-05,Georges Brassens,62,34
+2015-02-06,Georges Brassens,70,49
+2015-02-02,Georges Lafont,68,55
+2015-02-03,Georges Lafont,71,66
+2015-02-05,Georges Lafont,68,65
+2015-02-06,Georges Lafont,73,60
+2015-02-02,Georges Sand,116,104
+2015-02-03,Georges Sand,128,112
+2015-02-05,Georges Sand,118,104
+2015-02-06,Georges Sand,128,115
+2015-02-02,Grand Carcouet,114,89
+2015-02-03,Grand Carcouet,107,93
+2015-02-05,Grand Carcouet,114,107
+2015-02-06,Grand Carcouet,123,99
+2015-02-02,Gustave Roch (nursery),72,64
+2015-02-03,Gustave Roch (nursery),77,64
+2015-02-05,Gustave Roch (nursery),69,61
+2015-02-06,Gustave Roch (nursery),76,62
+2015-02-02,Gustave Roch (primary),83,82
+2015-02-03,Gustave Roch (primary),84,70
+2015-02-05,Gustave Roch (primary),79,74
+2015-02-06,Gustave Roch (primary),84,74
+2015-02-02,Harouys,229,202
+2015-02-03,Harouys,227,205
+2015-02-05,Harouys,228,206
+2015-02-06,Harouys,238,198
+2015-02-02,Henri Bergson,121,98
+2015-02-03,Henri Bergson,131,115
+2015-02-05,Henri Bergson,114,102
+2015-02-06,Henri Bergson,141,124
+2015-02-02,Jacques Prevert,132,124
+2015-02-03,Jacques Prevert,181,112
+2015-02-05,Jacques Prevert,161,134
+2015-02-06,Jacques Prevert,182,144
+2015-02-02,Jacques Tati,131,117
+2015-02-03,Jacques Tati,168,145
+2015-02-05,Jacques Tati,134,112
+2015-02-06,Jacques Tati,168,140
+2015-02-02,Jean Jaures,126,101
+2015-02-03,Jean Jaures,126,96
+2015-02-05,Jean Jaures,126,108
+2015-02-06,Jean Jaures,126,106
+2015-02-02,Jean Moulin,153,132
+2015-02-03,Jean Moulin,187,148
+2015-02-05,Jean Moulin,158,116
+2015-02-06,Jean Moulin,197,175
+2015-02-02,Jean Zay (nursery),89,72
+2015-02-03,Jean Zay (nursery),104,82
+2015-02-05,Jean Zay (nursery),89,73
+2015-02-06,Jean Zay (nursery),104,90
+2015-02-02,Jean Zay (primary),115,103
+2015-02-03,Jean Zay (primary),152,98
+2015-02-05,Jean Zay (primary),115,89
+2015-02-06,Jean Zay (primary),162,145
+2015-02-02,Joneliere,126,122
+2015-02-03,Joneliere,137,141
+2015-02-05,Joneliere,128,122
+2015-02-06,Joneliere,146,132
+2015-02-02,Joseph Blanchart,93,88
+2015-02-03,Joseph Blanchart,93,82
+2015-02-05,Joseph Blanchart,93,83
+2015-02-06,Joseph Blanchart,95,82
+2015-02-02,Julien Gracq,263,263
+2015-02-03,Julien Gracq,281,281
+2015-02-05,Julien Gracq,270,270
+2015-02-06,Julien Gracq,279,279
+2015-02-02,Le Baut,152,132
+2015-02-03,Le Baut,130,119
+2015-02-05,Le Baut,154,136
+2015-02-06,Le Baut,161,147
+2015-02-02,Ledru Rollin/Sarah Bernhardt,430,407
+2015-02-03,Ledru Rollin/Sarah Bernhardt,437,378
+2015-02-05,Ledru Rollin/Sarah Bernhardt,435,389
+2015-02-06,Ledru Rollin/Sarah Bernhardt,433,394
+2015-02-02,Leon Blum,160,160
+2015-02-03,Leon Blum,157,155
+2015-02-05,Leon Blum,160,160
+2015-02-06,Leon Blum,159,157
+2015-02-02,Leon Say,284,270
+2015-02-03,Leon Say,273,274
+2015-02-05,Leon Say,282,275
+2015-02-06,Leon Say,279,250
+2015-02-02,Linot,240,207
+2015-02-03,Linot,255,220
+2015-02-05,Linot,245,227
+2015-02-06,Linot,245,230
+2015-02-02,Longchamp,347,304
+2015-02-03,Longchamp,335,293
+2015-02-05,Longchamp,354,336
+2015-02-06,Longchamp,343,301
+2015-02-02,Louis Guiotton,68,68
+2015-02-03,Louis Guiotton,73,64
+2015-02-05,Louis Guiotton,74,75
+2015-02-06,Louis Guiotton,73,60
+2015-02-02,Louis Pergaud,326,289
+2015-02-03,Louis Pergaud,327,309
+2015-02-05,Louis Pergaud,330,297
+2015-02-06,Louis Pergaud,334,279
+2015-02-02,Louise Michel,235,214
+2015-02-03,Louise Michel,256,223
+2015-02-05,Louise Michel,235,239
+2015-02-06,Louise Michel,257,248
+2015-02-02,Lucie Aubrac,161,109
+2015-02-03,Lucie Aubrac,160,123
+2015-02-05,Lucie Aubrac,161,112
+2015-02-06,Lucie Aubrac,152,142
+2015-02-02,Maisdon Pajot,154,140
+2015-02-03,Maisdon Pajot,156,140
+2015-02-05,Maisdon Pajot,156,141
+2015-02-06,Maisdon Pajot,156,145
+2015-02-02,Maison Neuve,105,86
+2015-02-03,Maison Neuve,117,97
+2015-02-05,Maison Neuve,107,94
+2015-02-06,Maison Neuve,128,99
+2015-02-02,Marsauderies (nursery),161,142
+2015-02-03,Marsauderies (nursery),161,65
+2015-02-05,Marsauderies (nursery),161,146
+2015-02-06,Marsauderies (nursery),170,144
+2015-02-02,Marsauderies (primary),229,208
+2015-02-03,Marsauderies (primary),229,207
+2015-02-05,Marsauderies (primary),229,215
+2015-02-06,Marsauderies (primary),229,224
+2015-02-02,Maurice Mace (nursery and primary),230,173
+2015-02-03,Maurice Mace (nursery and primary),230,169
+2015-02-05,Maurice Mace (nursery and primary),230,190
+2015-02-06,Maurice Mace (nursery and primary),234,190
+2015-02-02,Maurice Mace (primary),177,158
+2015-02-03,Maurice Mace (primary),184,161
+2015-02-05,Maurice Mace (primary),174,132
+2015-02-06,Maurice Mace (primary),175,157
+2015-02-02,Moliere,118,107
+2015-02-03,Moliere,119,114
+2015-02-05,Moliere,120,115
+2015-02-06,Moliere,118,109
+2015-02-02,Mulotiere,144,110
+2015-02-03,Mulotiere,144,144
+2015-02-05,Mulotiere,145,138
+2015-02-06,Mulotiere,144,133
+2015-02-02,Mutualite,250,235
+2015-02-03,Mutualite,250,220
+2015-02-05,Mutualite,250,216
+2015-02-06,Mutualite,252,214
+2015-02-02,Paul Gauguin,165,147
+2015-02-03,Paul Gauguin,181,157
+2015-02-05,Paul Gauguin,162,140
+2015-02-06,Paul Gauguin,187,178
+2015-02-02,Pauline Kergomard,80,63
+2015-02-03,Pauline Kergomard,80,69
+2015-02-05,Pauline Kergomard,82,67
+2015-02-06,Pauline Kergomard,80,66
+2015-02-02,Plantes,163,122
+2015-02-03,Plantes,163,95
+2015-02-05,Plantes,163,148
+2015-02-06,Plantes,163,152
+2015-02-02,Plessis Cellier,166,140
+2015-02-03,Plessis Cellier,189,160
+2015-02-05,Plessis Cellier,170,147
+2015-02-06,Plessis Cellier,214,172
+2015-02-02,Port Boyer,233,197
+2015-02-03,Port Boyer,254,178
+2015-02-05,Port Boyer,243,232
+2015-02-06,Port Boyer,242,220
+2015-02-02,Reformes,114,103
+2015-02-03,Reformes,114,97
+2015-02-05,Reformes,114,96
+2015-02-06,Reformes,114,91
+2015-02-02,Rue Noire,171,171
+2015-02-03,Rue Noire,174,174
+2015-02-05,Rue Noire,173,173
+2015-02-06,Rue Noire,174,174
+2015-02-02,Stalingrad (nursery),99,77
+2015-02-03,Stalingrad (nursery),99,83
+2015-02-05,Stalingrad (nursery),92,83
+2015-02-06,Stalingrad (nursery),99,80
+2015-02-02,Stalingrad (primary),125,114
+2015-02-03,Stalingrad (primary),125,100
+2015-02-05,Stalingrad (primary),126,99
+2015-02-06,Stalingrad (primary),125,99
+2015-02-02,Sully,276,247
+2015-02-03,Sully,280,258
+2015-02-05,Sully,273,263
+2015-02-06,Sully,265,265
+2015-02-02,Urbain Le Verrier,199,186
+2015-02-03,Urbain Le Verrier,234,204
+2015-02-05,Urbain Le Verrier,199,186
+2015-02-06,Urbain Le Verrier,237,216
+2015-02-02,Villa Maria,128,108
+2015-02-03,Villa Maria,126,114
+2015-02-05,Villa Maria,147,110
+2015-02-06,Villa Maria,129,114

@@ -1,0 +1,359 @@
+@import "tailwindcss";
+
+/*
+ * Blue means "Ladle" and orange means "the planner". Nothing else on the page may use
+ * them, so controls are drawn in ink.
+ */
+:root {
+  color-scheme: light dark;
+  --page: #ffffff;
+  --card: #f5f5f7;
+  --raised: #ffffff;
+  --sunken: rgb(118 118 128 / 0.13);
+  --ink: #1d1d1f;
+  --soft: #67676c;
+  --line: rgb(60 60 67 / 0.14);
+  --planner: #e0601a;
+  --ladle: #1466e0;
+  --ladle-wash: rgb(20 102 224 / 0.1);
+  --notice: #fff1e6;
+  --thumb-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.04), 0 3px 8px rgb(0 0 0 / 0.12), 0 1px 1px rgb(0 0 0 / 0.04);
+  --float-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.08), 0 8px 30px rgb(0 0 0 / 0.14);
+
+  /* Sampled from a damped spring with a 0.4 s response: no bounce, and a slight one for drags. */
+  --spring: linear(0, 0.043, 0.14, 0.258, 0.376, 0.487, 0.584, 0.667, 0.736, 0.793, 0.838, 0.874, 0.903, 0.925, 0.943, 0.956, 0.967, 0.975, 0.981, 0.986, 0.989, 0.992, 0.994, 0.995, 1);
+  --spring-drag: linear(0, 0.034, 0.116, 0.223, 0.339, 0.454, 0.56, 0.655, 0.737, 0.805, 0.86, 0.904, 0.937, 0.962, 0.98, 0.993, 1.002, 1.007, 1.01, 1.011, 1.011, 1.01, 1.009, 1.008, 1.007, 1.006, 1.004, 1.003, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #000000;
+    --card: #161618;
+    --raised: #48484d;
+    --sunken: rgb(118 118 128 / 0.28);
+    --ink: #f5f5f7;
+    --soft: #a1a1a8;
+    --line: rgb(235 235 245 / 0.16);
+    --planner: #e87534;
+    --ladle: #4a90f5;
+    --ladle-wash: rgb(74 144 245 / 0.16);
+    --notice: #33210f;
+    --thumb-shadow: 0 0 0 0.5px rgb(255 255 255 / 0.06), 0 3px 8px rgb(0 0 0 / 0.4);
+    --float-shadow: 0 0 0 0.5px rgb(255 255 255 / 0.14), 0 8px 30px rgb(0 0 0 / 0.6);
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --soft: #3d3d42;
+    --line: rgb(60 60 67 / 0.5);
+  }
+}
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root {
+    --soft: #d3d3d9;
+    --line: rgb(235 235 245 / 0.5);
+  }
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-card: var(--card);
+  --color-raised: var(--raised);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-planner: var(--planner);
+  --color-ladle: var(--ladle);
+  --color-ladle-wash: var(--ladle-wash);
+  --color-notice: var(--notice);
+  --shadow-thumb: var(--thumb-shadow);
+  --shadow-float: var(--float-shadow);
+  --ease-spring: var(--spring);
+  --ease-drag: var(--spring-drag);
+  /* San Francisco on Apple devices. Everyone else gets Inter, which is drawn to the same proportions. */
+  --font-sans: -apple-system, BlinkMacSystemFont, var(--font-inter), "Segoe UI", sans-serif;
+}
+
+html {
+  scroll-padding-top: 5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.47;
+  letter-spacing: -0.011em;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--ladle) 24%, transparent);
+}
+
+input,
+select {
+  caret-color: var(--ladle);
+}
+
+* {
+  scrollbar-color: var(--line) transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ladle);
+  outline-offset: 3px;
+}
+
+@utility display {
+  font-size: clamp(2.75rem, 7vw, 5.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.032em;
+  font-weight: 640;
+}
+
+@utility heading {
+  font-size: clamp(1.9rem, 4.2vw, 3.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.026em;
+  font-weight: 620;
+}
+
+@utility title {
+  font-size: 1.3125rem;
+  line-height: 1.2;
+  letter-spacing: -0.016em;
+  font-weight: 600;
+}
+
+/* Small text needs a little more air between letters, not less. */
+@utility small {
+  font-size: 0.875rem;
+  line-height: 1.4;
+  letter-spacing: -0.002em;
+}
+
+@utility tiny {
+  font-size: 0.75rem;
+  line-height: 1.35;
+  letter-spacing: 0.004em;
+}
+
+@utility panel {
+  background: var(--card);
+  border-radius: 1.75rem;
+}
+
+/* Answers the press at once, then settles back like something with weight. */
+@utility pressable {
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  transition: scale 420ms var(--spring), background-color 160ms ease, opacity 160ms ease;
+  &:active:not(:disabled) {
+    scale: 0.96;
+    transition-duration: 90ms, 160ms, 160ms;
+  }
+  &:disabled {
+    cursor: default;
+    opacity: 0.4;
+  }
+}
+
+@utility button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.3rem;
+  border-radius: 999px;
+  font-weight: 530;
+  white-space: nowrap;
+}
+
+@utility button-primary {
+  background: var(--ink);
+  color: var(--page);
+  @media (hover: hover) {
+    &:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--ink) 84%, var(--page));
+    }
+  }
+}
+
+@utility button-quiet {
+  background: var(--sunken);
+  color: var(--ink);
+  @media (hover: hover) {
+    &:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--sunken) 88%, var(--ink));
+    }
+  }
+}
+
+/* Text stays sharp because the blur sits behind it and fades out, with no hard edge. */
+@utility scroll-edge {
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 -1rem;
+    z-index: -1;
+    background: linear-gradient(var(--page) 35%, transparent);
+    backdrop-filter: blur(14px);
+    mask-image: linear-gradient(black 62%, transparent);
+    pointer-events: none;
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    &::before {
+      background: var(--page);
+      backdrop-filter: none;
+      mask-image: none;
+      bottom: 0;
+    }
+  }
+}
+
+/* One digit of a rolling number. The strip is generated content, so it never reaches readers or copied text. */
+@utility digit {
+  display: inline-block;
+  height: 1.16em;
+  line-height: 1.16;
+  overflow: clip;
+  overflow-clip-margin: 0.02em;
+  &::before {
+    content: "0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9";
+    display: block;
+    white-space: pre;
+    transform: translateY(calc(var(--n) * -10%));
+    transition: transform 520ms var(--spring);
+  }
+}
+
+@utility slider {
+  --knob: 1.75rem;
+  appearance: none;
+  width: 100%;
+  height: 2.75rem;
+  background: transparent;
+  cursor: pointer;
+  touch-action: pan-y;
+  &::-webkit-slider-runnable-track {
+    height: 0.375rem;
+    border-radius: 99px;
+    background: linear-gradient(var(--ladle) 0 0) 0 / calc(var(--knob) / 2 + (100% - var(--knob)) * var(--fill)) 100% no-repeat, var(--sunken);
+  }
+  &::-moz-range-track {
+    height: 0.375rem;
+    border-radius: 99px;
+    background: var(--sunken);
+  }
+  &::-moz-range-progress {
+    height: 0.375rem;
+    border-radius: 99px;
+    background: var(--ladle);
+  }
+  &::-webkit-slider-thumb {
+    appearance: none;
+    width: var(--knob);
+    height: var(--knob);
+    margin-top: -0.6875rem;
+    border-radius: 99px;
+    background: #fff;
+    box-shadow: var(--thumb-shadow);
+    transition: scale 320ms var(--spring);
+  }
+  &::-moz-range-thumb {
+    width: var(--knob);
+    height: var(--knob);
+    border: 0;
+    border-radius: 99px;
+    background: #fff;
+    box-shadow: var(--thumb-shadow);
+  }
+  &:active::-webkit-slider-thumb {
+    scale: 1.12;
+  }
+  &:disabled {
+    cursor: default;
+    opacity: 0.4;
+  }
+}
+
+/* A summary that opens from its own height where the browser can, and snaps where it cannot. */
+@utility disclosure {
+  interpolate-size: allow-keywords;
+  & > summary {
+    list-style: none;
+    cursor: pointer;
+  }
+  & > summary::-webkit-details-marker {
+    display: none;
+  }
+  & > summary > svg {
+    transition: rotate 320ms var(--spring);
+  }
+  &[open] > summary > svg {
+    rotate: 90deg;
+  }
+  &::details-content {
+    height: 0;
+    opacity: 0;
+    overflow: clip;
+    transition: height 420ms var(--spring), opacity 200ms ease, content-visibility 420ms allow-discrete;
+  }
+  &[open]::details-content {
+    height: auto;
+    opacity: 1;
+  }
+}
+
+/* For things that appear because someone asked for them. */
+@utility appear {
+  transition: opacity 260ms ease, transform 420ms var(--spring), filter 260ms ease;
+  @starting-style {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+    filter: blur(4px);
+  }
+}
+
+@utility arrive {
+  animation: arrive 640ms var(--spring) both;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
+
+/* Changes still show, but as fades. Nothing travels, grows or rolls. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after,
+  ::details-content {
+    transition-property: opacity, background-color, color !important;
+    transition-delay: 0s !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
