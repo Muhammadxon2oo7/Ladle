@@ -1,3 +1,5 @@
+<img src="docs/logo.svg" width="42" height="56" alt="">
+
 # Ladle
 
 Ladle helps school kitchens cook the right number of lunches. It learns how each kitchen's orders tend to miss, then corrects the next ones.

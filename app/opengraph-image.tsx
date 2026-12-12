@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { LADLE, LOGO_BOX, PORTION } from "@/components/logo";
 import example from "@/data/site/example.json";
 
 export const alt = "Ladle: cook for who is coming";
@@ -12,8 +13,14 @@ export default function Image() {
     (
       <div style={{ width: "100%", height: "100%", display: "flex", background: "#ffffff", color: "#1d1d1f", padding: 72, alignItems: "center", justifyContent: "space-between" }}>
         <div style={{ display: "flex", flexDirection: "column", width: 500 }}>
-          <div style={{ fontSize: 36, color: "#1466e0", display: "flex" }}>Ladle</div>
-          <div style={{ fontSize: 84, lineHeight: 1.04, letterSpacing: -3, marginTop: 20, display: "flex" }}>Cook for who is coming.</div>
+          <div style={{ display: "flex", alignItems: "center", gap: 20, fontSize: 44, letterSpacing: -1 }}>
+            <svg width={48} height={64} viewBox={LOGO_BOX}>
+              <path d={LADLE} fill="#1d1d1f" />
+              <path d={PORTION} fill="#1466e0" />
+            </svg>
+            Ladle
+          </div>
+          <div style={{ fontSize: 84, lineHeight: 1.04, letterSpacing: -3, marginTop: 32, display: "flex" }}>Cook for who is coming.</div>
         </div>
         <div style={{ display: "flex", flexWrap: "wrap", width: 484 }}>
           {example.list.map((kitchen) => {
