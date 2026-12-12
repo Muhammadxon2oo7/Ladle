@@ -4,6 +4,8 @@
 
 Ladle helps school kitchens cook the right number of lunches. It learns how each kitchen's orders tend to miss, then corrects the next ones.
 
+**[Try the live demo](https://me-ladle.vercel.app)**: choose *Make a plan*, then *Open the sample*.
+
 ![One day in 88 school kitchens. Filled circles are meals left over, rings are kitchens that ordered too few.](docs/home.png)
 
 ## The problem
